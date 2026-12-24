@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking desk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Booking desk</h1>
+  <p id="hello">Connecting to your API...</p>
+  <p><a href="/try.html">Try a request</a></p>
+</header>
+
+<ol id="tiles" aria-label="What works so far"></ol>
+
+<main>
+  <section>
+    <h2>Doctors</h2>
+    <p class="wait" id="doctors-wait">Waiting for step 1: <code>GET /doctors</code></p>
+    <div id="doctors"></div>
+  </section>
+
+  <section>
+    <h2>The day</h2>
+    <label>Date <input type="date" id="date" value="2027-01-05"></label>
+    <p class="wait" id="day-wait">Waiting for step 4: <code>GET /appointments</code></p>
+    <div id="day"></div>
+  </section>
+
+  <section>
+    <h2>Book a visit</h2>
+    <form id="form" novalidate>
+      <label>Patient <input id="patient" autocomplete="off"></label>
+      <label>Time <select id="time"></select></label>
+      <button>Book</button>
+    </form>
+    <p id="message" role="status"></p>
+  </section>
+</main>
+<script src="desk.js" type="module"></script>
+</body>
+</html>

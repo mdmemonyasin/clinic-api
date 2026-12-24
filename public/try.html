@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try a request</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  textarea, pre { font: 15px/1.5 ui-monospace, Consolas, monospace; width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+  pre { background: #f6f8fa; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 80px; margin: 0; }
+  form { display: grid; gap: 12px; } .row { display: flex; gap: 12px; } .row label:last-child { flex: 1; } form button { justify-self: start; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Try a request</h1>
+  <p>Send anything to your API and see exactly what it answers. <a href="/">Back to the booking desk</a></p>
+</header>
+<main>
+  <form id="form">
+    <div class="row">
+      <label>Method <select id="method"><option>GET</option><option>POST</option></select></label>
+      <label>Path <input id="path" value="/doctors" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <label>Body, only for POST <textarea id="body" rows="5" spellcheck="false">{ "doctorId": 1, "patientName": "Asha", "startsAt": "2027-01-05T10:00" }</textarea></label>
+    <button>Send</button>
+  </form>
+  <section aria-live="polite">
+    <h2 id="status">Answer</h2>
+    <pre id="answer"></pre>
+  </section>
+</main>
+<script type="module">
+  const el = (id) => document.getElementById(id);
+  el("form").onsubmit = async (event) => {
+    event.preventDefault();
+    const method = el("method").value;
+    const body = method === "POST" ? el("body").value.trim() : "";
+    if (body) {
+      try { JSON.parse(body); } catch (error) {
+        el("status").textContent = "Not sent: the body is not correct JSON";
+        el("answer").textContent = `${error.message}\n\nNames and texts need "double quotes". No comma after the last one.`;
+        return;
+      }
+    }
+    try {
+      const res = await fetch(el("path").value.trim(), { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body || undefined });
+      const text = await res.text();
+      el("status").textContent = `Status ${res.status}`;
+      try { el("answer").textContent = JSON.stringify(JSON.parse(text), null, 2); } catch { el("answer").textContent = text; }
+    } catch {
+      el("status").textContent = "No answer";
+      el("answer").textContent = "Is the server running? Start it with: npm run dev";
+    }
+  };
+</script>
+</body>
+</html>

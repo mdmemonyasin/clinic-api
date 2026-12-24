@@ -1,0 +1,17 @@
+{
+  "name": "clinic-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "check-setup": "node scripts/check-setup.mjs",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "check": "node --disable-warning=ExperimentalWarning checks/check.mjs",
+    "db:reset": "node scripts/db-reset.mjs",
+    "switch-user": "node scripts/switch-user.mjs",
+    "start-from-here": "node scripts/start-from-here.mjs"
+  },
+  "dependencies": { "express": "5.3.0" }
+}

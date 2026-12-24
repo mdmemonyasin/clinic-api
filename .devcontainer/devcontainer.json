@@ -1,0 +1,7 @@
+{
+  "name": "Clinic API",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Booking desk", "onAutoForward": "openBrowser" } }
+}
